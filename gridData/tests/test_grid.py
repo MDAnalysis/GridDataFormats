@@ -1,3 +1,5 @@
+import itertools
+
 import numpy as np
 from numpy.testing import (assert_array_equal, assert_array_almost_equal,
                            assert_almost_equal)
@@ -5,6 +7,7 @@ from numpy.testing import (assert_array_equal, assert_array_almost_equal,
 import pytest
 
 from gridData import Grid
+from . import datafiles
 
 def f_arithmetic(g):
     return g + g - 2.5 * g / (g + 5.3)
@@ -138,14 +141,44 @@ class TestGrid(object):
             Grid(data['griddata'], origin=data['origin'], delta=delta)
 
     def test_centers(self, data):
-        # this only checks the edges. If you know an alternative
-        # algorithm that isn't an exact duplicate of the one in
-        # g.centers to test this please implement it.
         g = Grid(data['griddata'], origin=np.ones(3), delta=data['delta'])
         centers = np.array(list(g.centers()))
+        expected = np.array(list(itertools.product(*g.midpoints)))
+        assert_array_equal(centers, expected)
         assert_array_equal(centers[0], g.origin)
         assert_array_equal(centers[-1] - g.origin,
                            (np.array(g.grid.shape) - 1) * data['delta'])
+
+    def test_centers_anisotropic_and_edges(self):
+        arr = np.arange(24).reshape(2, 3, 4)
+        origin = np.array([-10.0, 2.5, 0.5])
+        delta = np.array([2.5, 0.5, 1.0])
+        g = Grid(arr, origin=origin, delta=delta)
+        centers = np.array(list(g.centers()))
+
+        expected = np.array(list(itertools.product(*g.midpoints)))
+        assert_array_almost_equal(centers, expected)
+        assert_array_almost_equal(centers[0], g.origin)
+        assert_array_almost_equal(
+            centers[-1], g.origin + (np.array(g.grid.shape) - 1) * g.delta
+        )
+        # Edges extend half a voxel beyond the first and last centers
+        assert_array_almost_equal(
+            [e[0] for e in g.edges], g.origin - 0.5 * g.delta
+        )
+        assert_array_almost_equal(
+            [e[-1] for e in g.edges], centers[-1] + 0.5 * g.delta
+        )
+
+    def test_centers_dx(self):
+        g = Grid(datafiles.DX)
+        centers = np.array(list(g.centers()))
+        expected = np.array(list(itertools.product(*g.midpoints)))
+        assert_array_almost_equal(centers, expected)
+        assert_array_almost_equal(centers[0], g.origin)
+        assert_array_almost_equal(
+            centers[-1], g.origin + (np.array(g.grid.shape) - 1) * g.delta
+        )
 
     def test_resample_factor_failure(self, data):
         pytest.importorskip('scipy')
