@@ -837,9 +837,44 @@ class Grid(object):
     def centers(self):
         """Returns the coordinates of the centers of all grid cells as an iterator.
 
+        Each yielded point is the Cartesian coordinate ``origin + idx * delta``
+        for multi-index ``idx`` iterated in C-order (last axis varying fastest)
+        over the shape of :attr:`grid`.
+
+        Yields
+        ------
+        numpy.ndarray
+            1D array of length ``self.grid.ndim`` giving the coordinate of each
+            grid point, starting at :attr:`origin` for index ``(0, ..., 0)``
+            and ending at ``origin + (shape - 1) * delta``.
+
+        Notes
+        -----
+        Depending on the type of data stored on the grid, these coordinates
+        have two equivalent physical interpretations:
+
+        * For volumetric or histogram data (for example, from VMD VolMap or
+          :func:`numpy.histogramdd`), each yielded coordinate is the **center
+          of a voxel (grid cell)**. The corresponding cell boundaries are given
+          by :attr:`edges`, which extend from ``origin - 0.5 * delta`` to
+          ``origin + (shape - 0.5) * delta``.
+        * For a scalar field sampled on a regular lattice (for example, an
+          electrostatic potential written by APBS in OpenDX format), each
+          yielded coordinate is the **position in 3D space** of the lattice
+          point where the scalar field is evaluated, with the first lattice
+          point located at :attr:`origin` and the last at
+          ``origin + (shape - 1) * delta``.
+
+        In both cases, :attr:`origin` is already the coordinate of the first
+        center/lattice point (not the lower-left outer cell boundary), and the
+        sequence of yielded coordinates equals the Cartesian product of the
+        per-axis arrays in :attr:`midpoints`.
 
         See Also
         --------
+        origin : Coordinate of the first grid cell center or lattice point.
+        edges : Cell boundary coordinates along each axis.
+        midpoints : Cell center coordinates along each axis.
         :func:`numpy.ndindex`
         """
         for idx in numpy.ndindex(self.grid.shape):
