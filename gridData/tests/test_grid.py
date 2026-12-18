@@ -75,6 +75,12 @@ class TestGrid(object):
         g = Grid(data['griddata'], origin=data['origin'] + 1, delta=data['delta'])
         assert data['grid'] != g
 
+    def test_equality_spacing_and_shape(self, data):
+        grid = data['grid']
+        assert grid != Grid(data['griddata'], origin=data['origin'], delta=2)
+        assert grid != Grid(data['griddata'][:2], origin=data['origin'], delta=1)
+        assert grid == Grid(data['griddata'].copy(), origin=data['origin'], delta=1)
+
     def test_addition(self, data):
         g = data['grid'] + data['grid']
         assert_array_equal(g.grid.flat, (2 * data['griddata']).flat)
