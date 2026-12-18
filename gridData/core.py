@@ -958,10 +958,10 @@ class Grid(object):
         if not isinstance(other, Grid):
             return False
         return (
-            numpy.all(other.grid == self.grid)
-            and numpy.all(other.origin == self.origin)
-            and numpy.all(
-                numpy.all(other_edge == self_edge)
+            numpy.array_equal(other.grid, self.grid)
+            and numpy.array_equal(other.origin, self.origin)
+            and all(
+                numpy.array_equal(other_edge, self_edge)
                 for other_edge, self_edge in zip(other.edges, self.edges)
             )
         )
