@@ -37,7 +37,7 @@ small number of file formats is directly supported.
 .. _VMD: http://www.ks.uiuc.edu/Research/vmd/
 .. _PyMOL: http://www.pymol.org/
 .. _Chimera: https://www.cgl.ucsf.edu/chimera/
-.. _OpenDX: http://www.opendx.org/
+.. _OpenDX: https://github.com/GlazerMann/OpenDX
 .. _gOpenMol: http://www.csc.fi/gopenmol/
 .. _CCP4: http://www.ccpem.ac.uk/mrc_format/mrc2014.php
 .. _OpenVDB: https://www.openvdb.org/

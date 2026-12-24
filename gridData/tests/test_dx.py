@@ -1,3 +1,5 @@
+import gzip
+
 import numpy as np
 from numpy.testing import assert_equal, assert_almost_equal, assert_allclose
 
@@ -117,6 +119,26 @@ def test_dx_from_grid():
 
     assert_allclose(dx_field.components["data"].array, data)
     assert_allclose(dx_field.components["positions"].origin, g.origin)
+
+
+@pytest.mark.parametrize("suffix", [".dx", ".dx.gz"])
+def test_dx_export_format_reference(tmp_path, suffix):
+    g = Grid(np.ones((2, 2, 2)), origin=[0, 0, 0], delta=[1, 1, 1])
+    outfile = tmp_path / ("grid" + suffix)
+    g.export(str(outfile))
+
+    opener = gzip.open if suffix.endswith(".gz") else open
+    with opener(outfile, "rt") as stream:
+        comments = [line.rstrip("\n") for line in stream if line.startswith("#")]
+
+    # VMD limits comment lines to 80 characters; the URL must not be truncated.
+    assert "# File format: OpenDX User's Guide, Appendix B.2" in comments
+    assert (
+        "# https://github.com/GlazerMann/OpenDX/blob/main/html/pages/usrgu068.htm"
+        in comments
+    )
+    assert all(len(line) <= 80 for line in comments)
+    assert not any("opendx.sdsc.edu" in line for line in comments)
 
 
 def test_dx_native():
