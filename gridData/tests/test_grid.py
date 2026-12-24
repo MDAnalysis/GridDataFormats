@@ -131,6 +131,12 @@ class TestGrid(object):
                            match="The argument cannot be arithmetically combined"):
             data['grid'].check_compatible(arr)
 
+    @pytest.mark.parametrize("shape", [(3, 3), (1, 3, 3), (2, 3, 3)])
+    def test_arithmetic_rejects_grid_with_different_shape(self, data, shape):
+        grid = Grid(np.ones(shape), origin=np.zeros(len(shape)), delta=1)
+        with pytest.raises(TypeError, match="cannot be arithmetically combined"):
+            grid + data['grid']
+
     def test_non_orthonormal_boxes(self, data):
         delta = np.eye(3)
         with pytest.raises(NotImplementedError,
