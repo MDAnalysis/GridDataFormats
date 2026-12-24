@@ -1,8 +1,10 @@
+import sys
+from unittest.mock import patch
+
 import numpy as np
 from numpy.testing import assert_allclose
 
 import pytest
-from unittest.mock import patch
 
 import gridData.OpenVDB
 from gridData import Grid
@@ -491,12 +493,17 @@ class TestVDBWrite:
         assert "factor" not in field.metadata
 
 
-@pytest.mark.skipif(
-    not HAS_OPENVDB, reason="Need openvdb to test import error handling"
-)
-def test_vdb_import_error():
-    with patch("gridData.OpenVDB.vdb", None):
-        with pytest.raises(ImportError, match="openvdb is required"):
-            gridData.OpenVDB.OpenVDBField(
-                np.ones((3, 3, 3)), origin=[0, 0, 0], delta=[1, 1, 1]
-            )
+def test_grid_without_openvdb(monkeypatch, tmp_path):
+    monkeypatch.setitem(sys.modules, "openvdb", None)
+    monkeypatch.setattr(gridData.OpenVDB, "vdb", None)
+
+    values = np.ones((3, 3, 3))
+    grid = Grid(values, origin=(0, 0, 0), delta=1)
+    dx_file = tmp_path / "grid.dx"
+    grid.export(dx_file)
+    assert_allclose(Grid(dx_file).grid, values)
+
+    with pytest.raises(ImportError, match="openvdb is required"):
+        grid.convert_to("vdb")
+    with pytest.raises(ImportError, match="openvdb is required"):
+        grid.export(tmp_path / "grid.vdb")
