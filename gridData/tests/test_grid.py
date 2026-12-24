@@ -167,6 +167,22 @@ class TestGrid(object):
         assert_array_almost_equal(g.grid[::2, ::2, ::2],
                                   data['grid'].grid)
 
+    @pytest.mark.parametrize("use_grid", [True, False], ids=["grid", "edges"])
+    def test_resample_uses_target_coordinates_and_fill_value(self, use_grid):
+        values = np.arange(64, dtype=float).reshape(4, 4, 4)
+        source = Grid(values, origin=(-3, 10, 1.5), delta=(2, 3, 0.5))
+        source.interpolation_cval = -17
+        target = Grid(np.zeros((3, 2, 2)), origin=(-5, 10, 2), delta=(4, 6, 0.5))
+
+        resampled = source.resample(target if use_grid else target.edges)
+
+        expected = np.full((3, 2, 2), -17.0)
+        # The first target x coordinate is outside the source. The rest are cell centers.
+        expected[1:] = values[1::2, ::2, 1:3]
+        assert_array_almost_equal(resampled.grid, expected)
+        assert_array_equal(resampled.origin, target.origin)
+        assert_array_equal(resampled.delta, target.delta)
+
     def test_load_pickle(self, data, tmpdir):
         g = data['grid']
         fn = str(tmpdir.mkdir('grid').join('grid.pkl'))
