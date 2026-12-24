@@ -767,8 +767,9 @@ class Grid(object):
         also understood by VMD's and Chimera's DX reader; PyMOL
         requires the dx `type` to be set to "double".
 
-        For the file format see
-        http://opendx.sdsc.edu/docs/html/pages/usrgu068.htm#HDREDF
+        For the file format see Appendix B.2 of the OpenDX User's Guide
+        (HTML source in the OpenDX revival repository):
+        https://github.com/GlazerMann/OpenDX/blob/aade70851af776df5d4aaec8acbdfb99babf71a3/html/pages/usrgu068.htm#L38
 
         """
         root, ext = os.path.splitext(filename)

@@ -6,8 +6,13 @@ r"""
 :mod:`~gridData.OpenDX` --- routines to read and write simple OpenDX files
 ==========================================================================
 
-The OpenDX format for multi-dimensional grid data. OpenDX is a free
-visualization software, see http://www.opendx.org.
+The OpenDX format for multi-dimensional grid data. OpenDX is free
+visualization software. A modernized revival of IBM's Data Explorer is
+available from the `OpenDX revival repository`_, with downloads on its
+`releases page`_. The former OpenDX project website is outdated.
+
+.. _OpenDX revival repository: https://github.com/GlazerMann/OpenDX
+.. _releases page: https://github.com/GlazerMann/OpenDX/releases
 
 .. Note:: This module only implements a primitive subset, sufficient
           to represent n-dimensional regular grids.
@@ -150,15 +155,17 @@ portable and universal manner::
 
   histogram, edges = dx.histogramdd()
 
-.. rubric:; Footnotes
+.. rubric:: Footnotes
 
-.. [#OpenDXformat] The original link to the OpenDX file format specs
-   http://opendx.sdsc.edu/docs/html/pages/usrgu068.htm#HDREDF is dead so I am linking
-   to an archived copy at the Internet Archive , `B.2 Data Explorer Native Files`_.
+.. [#OpenDXformat] The OpenDX revival preserves the original User's Guide
+   in its GitHub repository (HTML source). The original SDSC documentation
+   website is outdated; a `historical archived copy`_ of the same manual
+   is available for rendered HTML.
 
 .. _`B.2 Data Explorer Native Files`:
-   https://web.archive.org/web/20080808140524/http://opendx.sdsc.edu/docs/html/pages/usrgu068.htm
-.. http://opendx.sdsc.edu/docs/html/pages/usrgu068.htm#HDREDF
+   https://github.com/GlazerMann/OpenDX/blob/aade70851af776df5d4aaec8acbdfb99babf71a3/html/pages/usrgu068.htm#L38
+.. _historical archived copy:
+   https://web.archive.org/web/20080808140524/http://opendx.sdsc.edu/docs/html/pages/usrgu068.htm#HDREDF
 
 Classes
 -------
@@ -339,9 +346,13 @@ class gridconnections(DXclass):
 class array(DXclass):
     """OpenDX array class.
 
-    See `Array Objects`_ for details.
+    See `Array Objects`_ (HTML source in the OpenDX revival repository)
+    for details, or the `historical archived section`_ from the outdated SDSC
+    documentation website.
 
     .. _Array Objects:
+       https://github.com/GlazerMann/OpenDX/blob/aade70851af776df5d4aaec8acbdfb99babf71a3/html/pages/usrgu068.htm#L1545
+    .. _historical archived section:
        https://web.archive.org/web/20080808140524/http://opendx.sdsc.edu/docs/html/pages/usrgu068.htm#Header_440
     """
 
@@ -586,7 +597,8 @@ class field(DXclass):
         """
         comments = [
             "OpenDX density file written by gridDataFormats.Grid.export()",
-            "File format: http://opendx.sdsc.edu/docs/html/pages/usrgu068.htm#HDREDF",
+            "File format: OpenDX User's Guide, Appendix B.2",
+            "https://github.com/GlazerMann/OpenDX/blob/main/html/pages/usrgu068.htm",
             "Data are embedded in the header and tied to the grid positions.",
             "Data is written in C array order: In grid[x,y,z] the axis z is fastest",
             "varying, then y, then finally x, i.e. z is the innermost loop.",
