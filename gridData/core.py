@@ -949,7 +949,8 @@ class Grid(object):
                 ]
             )
             return scipy.ndimage.map_coordinates(
-                coeffs, _coordinates, prefilter=False, mode="constant", cval=cval
+                coeffs, _coordinates, order=spline_order, prefilter=False,
+                mode="constant", cval=cval
             )
 
         return interpolatedF
