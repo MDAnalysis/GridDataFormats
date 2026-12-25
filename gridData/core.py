@@ -406,7 +406,7 @@ class Grid(object):
         # First guess at the new spacing is inversely related to the
         # magnification factor.
         newspacing = spacing / float(factor)
-        smidpoints = numpy.array(self._midpoints())
+        smidpoints = numpy.array([axis[[0, -1]] for axis in self._midpoints()])
         # We require that the new spacing result in an even subdivision of the
         # existing midpoints
         newspacing = (smidpoints[:, -1] - smidpoints[:, 0]) / (
