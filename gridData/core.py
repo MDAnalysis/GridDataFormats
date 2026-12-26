@@ -510,7 +510,7 @@ class Grid(object):
         return [func(e) for e in edges]
 
     def _midpoints(self, edges=None):
-        return self._map_edges(lambda e: 0.5 * (e[:-1] + e[1:]), edges=edges)
+        return self._map_edges(lambda e: 0.5 * e[:-1] + 0.5 * e[1:], edges=edges)
 
     def _len_edges(self, edges=None):
         return self._map_edges(len, edges=edges)
