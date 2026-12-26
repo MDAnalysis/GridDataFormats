@@ -872,7 +872,7 @@ class Grid(object):
         :meth:`resample`
         """
         if isinstance(other, Grid):
-            is_compatible = all(
+            is_compatible = self.grid.shape == other.grid.shape and all(
                 numpy.allclose(other_edge, self_edge)
                 for other_edge, self_edge in zip(other.edges, self.edges)
             )
