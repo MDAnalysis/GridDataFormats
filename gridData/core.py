@@ -633,7 +633,8 @@ class Grid(object):
     def _load_python(self, filename, **kwargs):
         with open(filename, "rb") as f:
             saved = pickle.load(f)
-        self._load(grid=saved["grid"], edges=saved["edges"], metadata=saved["metadata"])
+        self._load(grid=saved["grid"], edges=saved["edges"])
+        self.metadata = saved["metadata"]
 
     def _load_mrc(self, filename, assume_volumetric=False, **kwargs):
         """Initializes Grid from a MRC/CCP4 file."""
