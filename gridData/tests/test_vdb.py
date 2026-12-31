@@ -503,7 +503,9 @@ def test_grid_without_openvdb(monkeypatch, tmp_path):
     grid.export(dx_file)
     assert_allclose(Grid(dx_file).grid, values)
 
-    with pytest.raises(ImportError, match="openvdb is required"):
+    with pytest.raises(ImportError, match="openvdb is required") as exc_info:
         grid.convert_to("vdb")
-    with pytest.raises(ImportError, match="openvdb is required"):
+    assert "conda install -c conda-forge openvdb" in str(exc_info.value)
+    with pytest.raises(ImportError, match="openvdb is required") as exc_info:
         grid.export(tmp_path / "grid.vdb")
+    assert "conda install -c conda-forge openvdb" in str(exc_info.value)
