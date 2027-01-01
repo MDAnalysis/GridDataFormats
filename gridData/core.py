@@ -74,9 +74,20 @@ class Grid(object):
 
     Parameters
     ----------
-    grid : numpy.ndarray or str (optional)
-      Build the grid either from a histogram or density (a numpy nD
-      array) or read data from a filename.
+    grid : numpy.ndarray or str or object (optional)
+      Build the grid from one of
+
+      - a histogram or density as a numpy nD array, together with
+        `edges`, or with `origin` and `delta`;
+      - a filename, either a string or any path that :func:`open`
+        accepts, which is read with :meth:`load`;
+      - a native object of one of the supported libraries, namely an
+        :class:`openvdb.GridBase` or an
+        :class:`mrcfile.mrcobject.MrcObject` such as
+        :class:`mrcfile.mrcfile.MrcFile` or
+        :class:`mrcfile.mrcinterpreter.MrcInterpreter`. For an mrcfile
+        object the data of the grid are a view of the data of that
+        object.
 
     edges : list (optional)
       List of arrays, the lower and upper bin edges along the axes
@@ -217,11 +228,7 @@ class Grid(object):
        with the deprecated/buggy `ccp4.CCP4`
 
     .. versionchanged:: 1.3.0
-       *grid* can be a native mrcfile object, i.e., an instance of
-       :class:`mrcfile.mrcobject.MrcObject` such as
-       :class:`mrcfile.mrcfile.MrcFile` or
-       :class:`mrcfile.mrcinterpreter.MrcInterpreter`. The data of the grid
-       are a view of the data of the mrcfile object.
+       *grid* can be a native mrcfile object.
 
     """
 
